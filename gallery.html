@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Photo Gallery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #image {
+            width: 500px;
+            height: 300px;
+            border: 2px solid black;
+            margin: 20px auto;
+            background-image: url("");
+            background-size: cover;
+            background-position: center;
+            line-height: 300px;
+            font-size: 24px;
+        }
+
+        .preview {
+            width: 100px;
+            margin: 10px;
+            border: 2px solid black;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        function upDate(previewPic) {
+            document.getElementById("image").style.backgroundImage =
+                "url('" + previewPic.src + "')";
+            document.getElementById("image").innerHTML =
+                previewPic.alt;
+        }
+
+        function unDo() {
+            document.getElementById("image").style.backgroundImage = "url('')";
+            document.getElementById("image").innerHTML =
+                "Hover or focus on an image below.";
+        }
+
+        function addTabFocus() {
+            console.log("Page loaded");
+
+            var images = document.querySelectorAll(".preview");
+
+            for (var i = 0; i < images.length; i++) {
+                images[i].setAttribute("tabindex", "0");
+            }
+        }
+    </script>
+</head>
+
+<body onload="addTabFocus()">
+
+    <h1>Interactive Photo Gallery</h1>
+
+    <div id="image">
+        Hover or focus on an image below.
+    </div>
+
+    <img src="https://i.pinimg.com/originals/21/c6/ad/21c6ad1ecbb09f68e5fd16b49218341f.jpg/300x200?text=Image+1"
+         alt="Image One"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://wallpaperaccess.com/full/9436764.jpg/300x200?text=Image+2"
+         alt="Image Two"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://wallpaperaccess.com/full/9471668.jpg/300x200?text=Image+3"
+         alt="Image Three"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://wallpaperaccess.com/full/13492168.jpg/300x200?text=Image+4"
+         alt="Image Four"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://wallpapercave.com/wp/wp15056795.webp/300x200?text=Image+5"
+         alt="Image Five"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+    <img src="https://i.pinimg.com/736x/57/60/61/576061952e752b4ffccb7fa46eb32846.jpg/300x200?text=Image+6"
+         alt="Image Six"
+         class="preview"
+         onmouseover="upDate(this)"
+         onmouseleave="unDo()"
+         onfocus="upDate(this)"
+         onblur="unDo()">
+
+</body>
+</html>
